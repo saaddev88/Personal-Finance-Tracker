@@ -4,8 +4,6 @@ import { useState, useEffect } from 'react'
 import { Plus, Search, Filter, ArrowLeftRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Sidebar } from '@/components/sidebar'
-import { MobileNav } from '@/components/mobile-nav'
 import { TransactionList } from '@/components/transaction-list'
 import { AddTransactionModal } from '@/components/add-transaction-modal'
 import { EmptyState } from '@/components/empty-state'
@@ -69,17 +67,13 @@ export default function TransactionsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <Sidebar />
-      <MobileNav />
-
-      <main className="pb-20 md:ml-64 md:pb-0">
-        <div className="p-4 md:p-8">
-          {/* Header */}
-          <div className="mb-8">
-            <h1 className="text-2xl font-bold text-foreground md:text-3xl">Transactions</h1>
-            <p className="mt-1 text-muted-foreground">Manage and track all your transactions</p>
-          </div>
+    <>
+      <div className="p-4 md:p-8">
+        {/* Header */}
+        <div className="mb-8">
+          <h1 className="text-2xl font-bold text-foreground md:text-3xl">Transactions</h1>
+          <p className="mt-1 text-muted-foreground">Manage and track all your transactions</p>
+        </div>
 
           {/* Summary Cards */}
           <div className="mb-6 grid gap-4 sm:grid-cols-3">
@@ -179,13 +173,12 @@ export default function TransactionsPage() {
             )}
           </div>
         </div>
-      </main>
 
       <AddTransactionModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         onAdd={handleAddTransaction}
       />
-    </div>
+    </>
   )
 }

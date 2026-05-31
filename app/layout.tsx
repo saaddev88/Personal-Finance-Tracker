@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { Sidebar } from '@/components/sidebar'
+import { MobileHeader } from '@/components/mobile-header'
 import './globals.css'
 
 const _geist = Geist({ subsets: ["latin"] });
@@ -37,7 +39,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="font-sans antialiased">
-        {children}
+        <div className="flex min-h-screen flex-col bg-background md:flex-row">
+          <Sidebar />
+          <div className="flex flex-1 flex-col">
+            <MobileHeader />
+            <main className="flex-1 md:ml-64">
+              {children}
+            </main>
+          </div>
+        </div>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

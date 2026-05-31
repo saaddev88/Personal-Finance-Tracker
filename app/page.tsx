@@ -4,9 +4,7 @@ import { useState, useEffect } from 'react'
 import { TrendingUp, TrendingDown, Wallet, Target, ArrowRight, Plus } from 'lucide-react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
-import { Sidebar } from '@/components/sidebar'
 import { AddTransactionModal } from '@/components/add-transaction-modal'
-import { MobileNav } from '@/components/mobile-nav'
 import { StatCard } from '@/components/stat-card'
 import { TransactionList } from '@/components/transaction-list'
 import { OverviewChart } from '@/components/overview-chart'
@@ -55,17 +53,13 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <Sidebar />
-      <MobileNav />
-
-      <main className="pb-20 md:ml-64 md:pb-0">
-        <div className="p-4 md:p-8">
-          {/* Header */}
-          <div className="mb-8">
-            <h1 className="text-2xl font-bold text-foreground md:text-3xl">Dashboard</h1>
-            <p className="mt-1 text-muted-foreground">Track your financial health at a glance</p>
-          </div>
+    <>
+      <div className="p-4 md:p-8">
+      {/* Header */}
+      <div className="mb-8">
+        <h1 className="text-2xl font-bold text-foreground md:text-3xl">Dashboard</h1>
+        <p className="mt-1 text-muted-foreground">Track your financial health at a glance</p>
+      </div>
 
           {/* Stats Grid */}
           <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -158,13 +152,12 @@ export default function Dashboard() {
             </div>
           </div>
         </div>
-      </main>
 
       <AddTransactionModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         onAdd={handleAddTransaction}
       />
-    </div>
+    </>
   )
 }

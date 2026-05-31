@@ -3,8 +3,6 @@
 import { useState, useEffect } from 'react'
 import { Plus, PiggyBank, TrendingUp, AlertTriangle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Sidebar } from '@/components/sidebar'
-import { MobileNav } from '@/components/mobile-nav'
 import { BudgetCard } from '@/components/budget-card'
 import { AddBudgetModal } from '@/components/add-budget-modal'
 import { EmptyState } from '@/components/empty-state'
@@ -63,17 +61,13 @@ export default function BudgetsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <Sidebar />
-      <MobileNav />
-
-      <main className="pb-20 md:ml-64 md:pb-0">
-        <div className="p-4 md:p-8">
-          {/* Header */}
-          <div className="mb-8">
-            <h1 className="text-2xl font-bold text-foreground md:text-3xl">Budgets</h1>
-            <p className="mt-1 text-muted-foreground">Set and track spending limits for each category</p>
-          </div>
+    <>
+      <div className="p-4 md:p-8">
+        {/* Header */}
+        <div className="mb-8">
+          <h1 className="text-2xl font-bold text-foreground md:text-3xl">Budgets</h1>
+          <p className="mt-1 text-muted-foreground">Set and track spending limits for each category</p>
+        </div>
 
           {/* Summary Stats */}
           <div className="mb-8 grid gap-4 sm:grid-cols-3">
@@ -149,7 +143,6 @@ export default function BudgetsPage() {
             </div>
           )}
         </div>
-      </main>
 
       <AddBudgetModal
         isOpen={isModalOpen}
@@ -157,6 +150,6 @@ export default function BudgetsPage() {
         onAdd={handleAddBudget}
         existingCategories={existingCategories}
       />
-    </div>
+    </>
   )
 }
